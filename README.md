@@ -26,7 +26,7 @@ A React dashboard that shows Chicago 311 service request volume and resolution r
 
 If `VITE_API_URL` is missing or the request fails, the app shows sample data and a "Demo Data Mode" badge.
 
-## Roadmap
+## Planned (not yet built)
 
 - Map overlays by community area (choropleth and heatmap)
 - Compare 311 requests with other
