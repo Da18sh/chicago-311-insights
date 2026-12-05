@@ -1,16 +1,32 @@
-# React + Vite
+# Chicago 311 Service Insights
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React dashboard that shows Chicago 311 service request volume and resolution rates by request type.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- KPI summary cards: tracked requests, open backlog and resolution rate
+- Filter by request type and sort by volume or percent unresolved
+- Per-category progress bars showing resolved vs. open requests
+- Automatic fallback to sample data if the API is unavailable
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React and Vite
+- AWS API Gateway and Lambda
+- City of Chicago Data Portal (311 Service Requests)
 
-## Expanding the Oxlint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Install dependencies:
+   `npm install`
+2. Copy `.env.example` to `.env` and set your API URL:
+   `VITE_API_URL=https://your-api-gateway-url-here`
+3. Start the dev server:
+   `npm run dev`
+
+If `VITE_API_URL` is missing or the request fails, the app shows sample data and a "Demo Data Mode" badge.
+
+## Roadmap
+
+- Map overlays by community area (choropleth and heatmap)
+- Compare 311 requests with other
